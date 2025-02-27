@@ -1,0 +1,89 @@
+/* lesson 4 loops and conditions*/
+
+class ObjectList{
+  List<Map<String,int>> elements = [];
+  void addElement(Map<String, int> element){
+    elements.add(element);
+  }
+}
+
+
+void main() {
+  var objectList = ObjectList();
+  objectList.addElement({"age" : 1});
+  objectList.addElement({"age" : 2});
+  objectList.addElement({"age" : 3});
+  objectList.addElement({"age" : 4});
+
+  for(var i=0; i < objectList.elements.length; i++){
+    print(objectList.elements[i]);
+  }
+  
+  print("For in loop (Foreach)");
+  
+  for(var element in objectList.elements){
+    print(element);
+  }
+
+  int index = 0;
+  
+  
+  print("This is a while loop construction");
+  
+  while(index < objectList.elements.length){
+    print(objectList.elements[index]);
+    index++;
+  }
+
+  
+  int a = 10;
+  int b = 22;
+  
+  var sum = a + b;
+  
+  
+  
+  if(sum > 32){
+    print("the sum of a and b is biger 32");
+  }else if (sum % 10 ==  0){
+    print("The sum is smaller");
+  }else{
+    print("The sum is also odd");
+  }
+  
+  print("Elements are generated automatically");
+
+  var list = List.generate(5, (index) => {'age' : index * 2});
+  
+  print(list);
+  
+  /* How to get sum of elements*/
+  
+  List<int> elements = [0,1,2,3,4,5];
+  
+  
+  int sum1 = 0;
+  
+  for(var element in elements){
+    sum1 += element;
+  }
+  
+  print("The sum1 of element is : $sum1");
+  
+  
+  List<int> isItEmpty = [];
+  
+  if(isItEmpty.isEmpty){
+    print("The list $isItEmpty : is empty");
+  }
+  
+  List<String> sList = ["Aloha", "Hello", "Salem"];
+  
+  Iterator<String> iterator = sList.iterator;
+  
+  
+  while(iterator.moveNext()){
+    print(iterator.current);
+  }
+  
+}
