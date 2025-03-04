@@ -1,0 +1,143 @@
+/*Lesson 5 Static , Mixins, Getter and Setter*/
+
+class Medical{
+  
+  static String? treatment;
+  
+  static String getTreatment(){
+    return Medical.treatment!;
+  }
+  
+  static void setTreatment(String? treatment){
+    Medical.treatment = treatment;
+  } 
+}
+
+
+class Human {
+  String? _name;
+  void set name(String name)=>_name = name;
+  String get name=>_name!;
+}
+
+
+class Animal {
+  String? name;
+  void setName(String name)=>this.name = name;
+  String? getName()=>name;
+}
+
+
+
+class Musician {
+  musicianMethod() {
+    print('Playing music!');
+  }
+}
+
+mixin MusicalPerformer on Musician {
+  performerMethod() {
+    print('Performing music!');
+    super.musicianMethod();
+  }
+}
+
+mixin AnotherMixin {
+  void playAnotherSong(){
+    print("This is another song");
+  }
+}
+
+class SingerDancer extends Musician with MusicalPerformer,AnotherMixin { }
+
+
+
+mixin MethodToBeMixAfterRender on SingerDancer{
+  
+  void setExtraOutput(){
+    print("I'm an extra output");
+  }
+}
+
+
+abstract interface class Tuner {
+  void tuneInstrument();
+}
+
+mixin Guitarist implements Tuner {
+  
+  String songName = 'Hi well';
+  void playSong() {
+    print('Strums guitar majestically.');
+    print(songName);
+  }
+}
+
+
+
+class PunkRocker with Guitarist {
+  @override
+  void tuneInstrument() {
+    print("Don't bother, being out of tune is punk rock.");
+  }
+}
+
+/* TODO this is the bad code remove it from your app */
+/*class Car{
+  String? name;
+  Car(this.name);
+}
+
+
+class JapanCar extends Car{
+  JapanCar(super.name);
+}
+
+
+
+class ElectricalCar extends JapanCar{
+  ElectricalCar(super.name);
+}
+
+class Toyota extends ElectricalCar {
+  Toyota(super.name);
+}
+
+
+
+
+class Mark2 extends Toyota {
+  Mark2(super.name);
+}
+*/
+
+main() {
+  SingerDancer().performerMethod();
+  var punkRocker = PunkRocker();
+  
+  var singerDancer = SingerDancer();
+  
+  punkRocker.playSong();
+  singerDancer.playAnotherSong();
+  
+  
+  
+  Medical.setTreatment("Stationarry,injection and waporisation procedure");
+  
+  print("Which treatment you advised?");
+  print(Medical.getTreatment());
+
+  var person = Human();
+  
+  person.name = "Asan";
+  
+  print("The person name is:");
+  print(person.name);
+  
+  Animal  anyAnimal = Animal();
+  anyAnimal.setName("Tiger");
+  
+  print("The animal name is : ");
+  
+  print(anyAnimal.getName());  
+}
