@@ -36,12 +36,12 @@ class User{
 }
  
 void main() async{
-  /*print("The value is faster then the content");
+  print("The value is faster then the content");
   int ourValue = await getValue();
   print(ourValue);
   var content = await getContent();
   print("The page is loading in ... 5 seconds");
-  print(content);*/
+  print(content);
   
   print("The real data from server is:");
   var dataFromRealServer = await getRealData('https://jsonplaceholder.typicode.com/posts');
