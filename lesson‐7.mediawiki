@@ -4,11 +4,13 @@
 
 
 /*5 seconds, 6 sexonds e.t.c*/
-/* Client->connection->Frame->ip,domain,port->Server->Response*/
+/*Client->connection->Frame->ip,domain,port->Server->Response*/
 
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'dart:async';
+
+/* init database mock data */
 
 List<Map<String,String>> userDatabase = [
   {
